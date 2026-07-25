@@ -1,14 +1,15 @@
-import { Router, Request, Response } from "express";
+import { Router } from "express";
+import type { Request, Response } from "express";
 
-const router = Router();
+const routes = Router();
 
-router.get("/", (req: Request, res: Response) => {
+routes.get("/healthcheck", (req: Request, res: Response) => {
     res.status(200).json({
         message: "API TechStore funcionando!"
     });
 })
 
-router.get("/sobre", (req: Request, res: Response) => {
+routes.get("/sobre", (req: Request, res: Response) => {
     res.status(200).json({
         empresa: "TechStore",
         versao: "1.0.0",
@@ -16,7 +17,7 @@ router.get("/sobre", (req: Request, res: Response) => {
     });
 })
 
-router.get("/produtos", (req: Request, res: Response) => {
+routes.get("/produtos", (req: Request, res: Response) => {
     const produtos = [
         {
             id: 1,
@@ -29,4 +30,8 @@ router.get("/produtos", (req: Request, res: Response) => {
             preco: 489.99
         }
     ];
+
+    res.status(200).json(produtos);
 })
+
+export default routes;
