@@ -1,51 +1,94 @@
-# TECH STORE API
+# TechStore API
 
-## Iniciando o projeto
+Olá! Eu sou o Felipe, desenvolvedor deste projeto, e criei a **TechStore API** como parte do meu aprendizado em desenvolvimento backend com Node.js. Esse projeto é uma API REST para gerenciamento de uma loja de tecnologia, construída com **Express** e **TypeScript**.
 
-Instalações de dependências e configurações:
+Meu objetivo é compartilhar o que estou aprendendo de forma simples e organizada, para que outros estudantes possam se inspirar, aprender e até contribuir. Estou aberta a conexões, sugestões e feedbacks. Se quiser trocar uma ideia, faça contato!
 
-- Criação do projeto inicial: `npm init -y`
-- Instalação do **Express** em produção: `npm install express`
-- Instalações em ambiente de desenvolvimento,`- D` no CLI:
-  - typescript
-  - ts-node
-  - nodemon
-  - @types/express
-  - @types/node
-  - CLI = `npm install -D typescript ts-node nodemon @types/express @types/node`
+[Meu Linkedin](www.linkedin.com/in/feh-lipe-dev)
 
-| Pacote | Finalidade |
-| --- | --- |
-| typescript | Compilador TypeScript para JavaScript |
-| ts-node | Executa arquivos .ts diretamente sem compilar antes |
-| nodemon | Reinicia o servidor automaticamente a cada alteração |
-| @types/express | Tipagens TypeScript para o Express |
-| @types/node | Tipagens TypeScript para as APIs do Node.js |
+---
 
-> O **-D** (ou --save-dev) indica que são dependências apenas para o desenvolvimento, não sendo necessárias em produção — por isso não vão para o 'dependencies', mas sim para o 'devDependencies' no package.json.
+## Funcionalidades
 
-- Iniciar o projeto com TS: `npx tsc --init`. Cria o arquivo `tsconfig.json`
+| Método | Rota | Descrição |
+| ------- | ---- | --------- |
+| GET | `/healthcheck` | Verificação de saúde da API |
+| GET | `/sobre` | Informações da empresa e versão |
+| GET | `/produtos` | Listagem de produtos |
+| GET | `/clientes` | Listagem de clientes |
+| GET | `/categorias` | Listagem de categorias |
+| GET | `/status` | Status de pedidos |
 
-### 📂 tsconfi.json
+---
 
-- Descomentar `// "rootDir": "./src"` e `// "outDir": "./dist"`, para compilar a partir do JS
+## Tecnologias
 
-```js
-  "compilerOptions": {
-    // File Layout
-    "rootDir": "./src",
-    "outDir": "./dist",
+| Tecnologia | Versão | Finalidade |
+| ---------- | ------ | ---------- |
+| Node.js | — | Runtime JavaScript |
+| Express | ^5.2.1 | Framework web |
+| TypeScript | ^7.0.2 | Tipagem estática |
+| tsx | 4.19.0 | Execução direta de TS no desenvolvimento |
+
+---
+
+## Pré-requisitos
+
+- [Node.js](https://nodejs.org/) (versão 18+)
+- npm (vem junto com o Node.js)
+
+---
+
+## Instalação e execução
+
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/Feh-Lipe-Dev/techstore-api.git
+cd techstore-api
+
+# 2. Instalar dependências
+npm install
+
+# 3. Iniciar em modo de desenvolvimento
+npm run dev
 ```
 
-### 📂 package.json
+O servidor estará disponível em `http://localhost:3000`.
 
-Configuração inicial dos parâmetro `main` e `script`:
+---
 
-```js
-  "main": "dist/server.js",
-  "scripts": {
-    "dev": "nodemon src/server.ts", //Inicia o servidor em modo de desenvolvimento
-    "build": "tsc",                 //Compila todo o projeto TS p/ JS usando o compilador tsc (TypeScript Compiler), gerando os arquivos finais na pasta dist/.
-    "start": "node dist/server.js"  //Inicia o servidor em modo de produção, executando o arquivo JavaScript já compilado (dist/server.js) com o Node.js.
-  },
+## Scripts
+
+| Script | Comando | Descrição |
+| -------- | ------- | --------- |
+| Desenvolvimento | `npm run dev` | Inicia o servidor com hot-reload via tsx watch |
+| Build | `npm run build` | Compila TypeScript para JavaScript na pasta `dist/` |
+| Produção | `npm start` | Inicia o servidor a partir dos arquivos compilados |
+
+---
+
+## Estrutura do projeto
+
 ```
+techstore-api/
+├── src/
+│   ├── routes/
+│   │   └── index.routes.ts    # Definição de todas as rotas
+│   ├── app.ts                 # Configuração do Express
+│   └── server.ts              # Inicialização do servidor
+├── docs/
+│   ├── tutoriais/
+│   │   └── criando-o-projeto.md   # Tutorial para estudantes
+│   └── testes/
+│       └── cenarios-rotas.md      # Cenários de teste das rotas
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+---
+
+## Licença
+
+ISC
