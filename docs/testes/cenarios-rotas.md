@@ -116,9 +116,117 @@ Status: 200 OK
 
 ---
 
-## 4. Cenários transversais (qualquer rota)
+## 4. GET `/clientes`
 
-### Cenário 4.1 — Rota inexistente
+Retorna a lista de clientes cadastrados.
+
+### Cenário 4.1 — Resposta bem-sucedida
+
+```http
+GET /clientes HTTP/1.1
+Host: localhost:3000
+```
+
+**Response:**
+
+```json
+Status: 200 OK
+[
+  {
+    "nome": "Felipe",
+    "email": "felipe.email.com"
+  },
+  {
+    "nome": "Ana",
+    "email": "ana.silva.email.com"
+  }
+]
+```
+
+| Validação | Esperado |
+| ---------- | --------- |
+| Status code | `200` |
+| Content-Type | `application/json` |
+| Tipo da resposta | `array` |
+| Quantidade de itens | `>= 2` |
+| Cada item tem `nome` | `true` (string) |
+| Cada item tem `email` | `true` (string) |
+
+---
+
+## 5. GET `/categorias`
+
+Retorna a lista de categorias disponíveis.
+
+### Cenário 5.1 — Resposta bem-sucedida
+
+```http
+GET /categorias HTTP/1.1
+Host: localhost:3000
+```
+
+**Response:**
+
+```json
+Status: 200 OK
+[
+  "Eletrônicos",
+  "Eletrodomésticos",
+  "Jogos e Consoles"
+]
+```
+
+| Validação | Esperado |
+| ---------- | --------- |
+| Status code | `200` |
+| Content-Type | `application/json` |
+| Tipo da resposta | `array` |
+| Quantidade de itens | `>= 3` |
+| Cada item é string | `true` |
+
+---
+
+## 6. GET `/status`
+
+Retorna os status possíveis de pedido.
+
+### Cenário 6.1 — Resposta bem-sucedida
+
+```http
+GET /status HTTP/1.1
+Host: localhost:3000
+```
+
+**Response:**
+
+```json
+Status: 200 OK
+[
+  {
+    "status": "Aguardando pagamento"
+  },
+  {
+    "status": "Em trânsito"
+  },
+  {
+    "status": "Entregue"
+  }
+]
+```
+
+| Validação | Esperado |
+| ---------- | --------- |
+| Status code | `200` |
+| Content-Type | `application/json` |
+| Tipo da resposta | `array` |
+| Quantidade de itens | `>= 3` |
+| Cada item tem `status` | `true` (string) |
+
+---
+
+## 7. Cenários transversais (qualquer rota)
+
+### Cenário 7.1 — Rota inexistente
 
 ```http
 GET /rota-inexistente HTTP/1.1
@@ -131,7 +239,7 @@ Host: localhost:3000
 Status: 404 Not Found
 ```
 
-### Cenário 4.2 — Método HTTP não permitido
+### Cenário 7.2 — Método HTTP não permitido
 
 ```http
 POST /healthcheck HTTP/1.1
@@ -147,13 +255,16 @@ Status: 404 Not Found
 
 > O Express 5 retorna 404 para métodos não registrados em uma rota (diferente do Express 4 que retornava 404 genérico).
 
-### Cenário 4.3 — Resposta com Content-Type correto
+### Cenário 7.3 — Resposta com Content-Type correto
 
 | Rota | Content-Type esperado |
 | ---- | -------------------- |
 | `/healthcheck` | `application/json` |
 | `/sobre` | `application/json` |
 | `/produtos` | `application/json` |
+| `/clientes` | `application/json` |
+| `/categorias` | `application/json` |
+| `/status` | `application/json` |
 
 ---
 
@@ -170,6 +281,15 @@ curl http://localhost:3000/sobre
 
 # Produtos
 curl http://localhost:3000/produtos
+
+# Clientes
+curl http://localhost:3000/clientes
+
+# Categorias
+curl http://localhost:3000/categorias
+
+# Status
+curl http://localhost:3000/status
 ```
 
 ### Com ferramenta de teste (sugestão futura)

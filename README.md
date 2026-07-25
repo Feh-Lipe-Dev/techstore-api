@@ -1,6 +1,10 @@
 # TechStore API
 
-API REST para gerenciamento de uma loja de tecnologia, construída com **Node.js**, **Express** e **TypeScript**.
+Olá! Eu sou o Felipe, desenvolvedor deste projeto, e criei a **TechStore API** como parte do meu aprendizado em desenvolvimento backend com Node.js. Esse projeto é uma API REST para gerenciamento de uma loja de tecnologia, construída com **Express** e **TypeScript**.
+
+Meu objetivo é compartilhar o que estou aprendendo de forma simples e organizada, para que outros estudantes possam se inspirar, aprender e até contribuir. Estou aberta a conexões, sugestões e feedbacks. Se quiser trocar uma ideia, faça contato!
+
+[Meu Linkedin](www.linkedin.com/in/feh-lipe-dev)
 
 ---
 
@@ -11,6 +15,9 @@ API REST para gerenciamento de uma loja de tecnologia, construída com **Node.js
 | GET | `/healthcheck` | Verificação de saúde da API |
 | GET | `/sobre` | Informações da empresa e versão |
 | GET | `/produtos` | Listagem de produtos |
+| GET | `/clientes` | Listagem de clientes |
+| GET | `/categorias` | Listagem de categorias |
+| GET | `/status` | Status de pedidos |
 
 ---
 

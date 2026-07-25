@@ -150,6 +150,28 @@ routes.get("/produtos", (req: Request, res: Response) => {
     res.status(200).json(produtos);
 });
 
+routes.get("/clientes", (req: Request, res: Response) => {
+    const clientes = [
+        { nome: "Felipe", email: "felipe.email.com" },
+        { nome: "Ana", email: "ana.silva.email.com" }
+    ];
+    res.status(200).json(clientes);
+});
+
+routes.get("/categorias", (req: Request, res: Response) => {
+    const categorias = ["Eletrônicos", "Eletrodomésticos", "Jogos e Consoles"];
+    res.status(200).json(categorias);
+});
+
+routes.get("/status", (req: Request, res: Response) => {
+    const status = [
+        { status: "Aguardando pagamento" },
+        { status: "Em trânsito" },
+        { status: "Entregue" }
+    ];
+    res.status(200).json(status);
+});
+
 export default routes;
 ```
 
