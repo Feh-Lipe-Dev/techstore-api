@@ -1,10 +1,19 @@
-# TechStore API
+# TechStore API com Tutorial
 
 Olá! Eu sou o Felipe, desenvolvedor deste projeto, e criei a **TechStore API** como parte do meu aprendizado em desenvolvimento backend com Node.js. Esse projeto é uma API REST para gerenciamento de uma loja de tecnologia, construída com **Express** e **TypeScript**.
 
-Meu objetivo é compartilhar o que estou aprendendo de forma simples e organizada, para que outros estudantes possam se inspirar, aprender e até contribuir. Estou aberta a conexões, sugestões e feedbacks. Se quiser trocar uma ideia, faça contato!
+Meu objetivo é compartilhar o que estou aprendendo de forma simples e organizada, para que outros estudantes possam se inspirar, aprender e até contribuir. 
+Estou aberta a conexões, sugestões e feedbacks. Se quiser trocar uma ideia, faça contato!
 
 [Meu Linkedin](www.linkedin.com/in/feh-lipe-dev)
+
+---
+
+## Tutorial
+
+Acesse o tuTorial em docs/tutorias para aprender passo a passo o desenvolvimento do projeto.
+
+[Criando o projeto](https://github.com/Feh-Lipe-Dev/techstore-api/blob/main/docs/tutoriais/criando-o-projeto.md)
 
 ---
 
